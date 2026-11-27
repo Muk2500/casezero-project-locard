@@ -1,0 +1,97 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="ProjectLocard.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> &mdash; CaseZero Forensic Learning System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23111111' stroke='%23f59e0b' stroke-width='2'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-weight='900' font-size='14' fill='%23f59e0b' text-anchor='middle' letter-spacing='-0.5'%3ECZ%3C/text%3E%3C/svg%3E" />
+    <link href="StyleSheet.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app">
+            <header class="topbar">
+                <div class="topbar-header-row">
+                    <asp:HyperLink ID="lnkBrand" runat="server" NavigateUrl="~/Default.aspx" CssClass="brand">
+                        <div>
+                            <div class="brand-name">CASE<span style="color:var(--marker);margin:0 2px;">//</span>ZERO</div>
+                            <div class="brand-sub">FORENSIC LEARNING SYSTEM</div>
+                        </div>
+                    </asp:HyperLink>
+
+                    <div class="session">
+                        <div class="role-badge guest" id="roleBadge" runat="server">
+                            <span class="dot"></span>
+                            <asp:Label ID="lblUserStatus" runat="server" Text="GUEST" />
+                        </div>
+                        <asp:Panel ID="pnlUnauthenticated" runat="server" style="display:flex;gap:8px;align-items:center;">
+                            <asp:HyperLink ID="lnkLogin" NavigateUrl="~/Login.aspx" Text="Login / Register" CssClass="btn marker sm" runat="server" />
+                        </asp:Panel>
+                        <asp:Panel ID="pnlAuthenticated" runat="server" Visible="false" style="display:flex;gap:8px;align-items:center;">
+                            <asp:LinkButton ID="btnLogout" Text="Logout" OnClick="btnLogout_Click" CssClass="btn danger sm" CausesValidation="false" runat="server" />
+                        </asp:Panel>
+                    </div>
+                </div>
+
+                <nav class="mainnav nav-links" id="mainnav">
+                    <asp:HyperLink ID="lnkHome" NavigateUrl="~/Default.aspx" Text="Portal" runat="server" />
+                    <asp:HyperLink ID="lnkAcademy" NavigateUrl="~/Academy.aspx" Text="Academy" runat="server" />
+                    
+                    <asp:HyperLink ID="lnkCrimeScene" NavigateUrl="~/CrimeScene.aspx" Text="Scene" runat="server" />
+                    <asp:HyperLink ID="lnkDossier" NavigateUrl="~/EvidenceLog.aspx" Text="Evidence Lab" runat="server" />
+                    <asp:HyperLink ID="lnkReport" NavigateUrl="~/CaseReport.aspx" Text="Verdict" runat="server" />
+
+                    <asp:HyperLink ID="lnkAdminLessons" NavigateUrl="~/AdminLessons.aspx" Text="Curriculum" runat="server" />
+                    <asp:HyperLink ID="lnkAdminUsers" NavigateUrl="~/AdminUsers.aspx" Text="Console [Users]" runat="server" />
+                </nav>
+            </header>
+
+            <main>
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+
+            <footer class="site">
+                <div class="foot-top">
+                    <div>
+                        <div class="f-brand">CaseZero</div>
+                        <p>A web-based learning system for forensic science education, evidence analysis training, and investigative procedure simulation.</p>
+                    </div>
+                    <div>
+                        <h5>Institution</h5>
+                        <ul>
+                            <li>Asia Pacific University (APU)</li>
+                            <li>School of Computing &amp; Technology</li>
+                            <li>CaseZero Forensic Training System</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5>System Credits</h5>
+                        <ul>
+                            <li>Methodology: Locard Exchange Principle</li>
+                            <li>Platform: CaseZero .NET Framework 4.8</li>
+                            <li>Curriculum: Forensic Science Virtual Lab</li>
+                            <li>Grader Engine: Automated Rule-Based Scorer</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5>Author</h5>
+                        <p class="integrity">Developed by Muhammed Mukarum.<br />Web Applications &bull; 2026</p>
+                    </div>
+                </div>
+                <div class="foot-bottom">
+                    <span>&copy; 2026 CaseZero &bull; Virtual Forensic Science Training Academy</span>
+                    <span>Simulated forensic training environment</span>
+                </div>
+            </footer>
+        </div>
+    </form>
+</body>
+</html>
